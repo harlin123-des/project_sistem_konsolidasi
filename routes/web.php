@@ -13,6 +13,15 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+//Route::get('/', function () {
+    //return view('welcome');
+//});
+
 Route::get('/', function () {
-    return view('welcome');
+    return view('landingpage');
+});
+
+// Nama di dalam tanda petik kedua harus SAMA PERSIS dengan nama file tanpa .blade.php
+Route::get('/tentang-sistem', function () {
+    return view('tentangsistem'); 
 });

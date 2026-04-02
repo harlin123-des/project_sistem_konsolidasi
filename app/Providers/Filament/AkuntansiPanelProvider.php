@@ -17,6 +17,10 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Filament\Facades\Filament;
+use App\Filament\Widgets\StatsOverview;
+use App\Filament\Widgets\StatusChart;
+use App\Filament\Widgets\DashboardLists;
 
 class AkuntansiPanelProvider extends PanelProvider
 {
@@ -29,17 +33,149 @@ class AkuntansiPanelProvider extends PanelProvider
             ->login()
             ->colors([
                 'primary' => Color::Amber,
+            /*TAMBAHAN UNTUK CUSTOM WARNA SESUAI LOGO*/
             ])
+            ->brandName('UPTD LAB ESDM')
+            ->brandLogo(fn () => new \Illuminate\Support\HtmlString('
+    <div class="flex items-center gap-3">
+        <img src="' . asset('images/logo/logo esdm.png') . '" alt="Logo" style="height: 3.5rem;">
+       <div class="flex flex-col justify-center">
+           <span class="font-branding text-sm font-extrabold uppercase tracking-wider text-white" style="line-height: 1.1; font-family: \'Montserrat\', sans-serif;">
+                UPTD ESDM
+            </span>
+        </div>
+    </div>
+'))
+/* Hapus atau komentari brandLogoHeight karena sudah diatur manual di dalam style img di atas */
+// ->brandLogoHeight('3.5rem')
+
+            ->colors([
+            'primary' => '#122370', /* WARNA BUTTON LOGO NEW8 */
+            'info' => Color::Red,
+            ])
+            ->navigationGroups([
+                'Masterdata',
+                'Laporan',
+            ])
+
+
+            ->renderHook(
+        'panels::head.end',
+        fn () => new \Illuminate\Support\HtmlString('
+        <style>
+            /* === TOPBAR / NAVBAR === */
+            /* 2. KHUSUS AREA LOGO AGAR TETAP NAVY SAAT DI-SCROLL */
+            .fi-sidebar-header {
+                background-color: #122370 !important;
+            }
+                    
+            /* === TABEL bagian atas kolomm === */
+            .fi-ta thead tr {
+                background-color: #122370!important;
+            }
+            .fi-ta thead th {
+                color: white !important;
+                border-bottom: none !important;
+            }
+          
+            .fi-ta thead th svg {
+                color: white !important;
+            }
+            .fi-ta tbody tr {
+                background-color: #f9f9f9 !important;
+            }
+            .fi-ta tbody tr:nth-child(even) {
+                background-color: #ceeefc !important; /* Warna merah muda untuk baris genap */
+            }
+            .fi-ta tbody tr:hover {
+                background-color: #99bdce !important; /* Hover warna merah muda TABEL */
+            }
+                .filament-tables-header-cell {
+                color: #FFFFFF !important; /* teks putih */
+                background-color: #1E2A38; /* navy gelap */
+            }
+
+            /* === SIDEBAR BAGIAN KIRI (DASHBOARD MASTER DATA, LAPORAN DLL === */
+            /* Background sidebar */
+            aside.fi-sidebar {
+                background-color: #122370 !important;
+            }
+
+            /* Paksa semua text & icon dalam sidebar jadi putih */
+            aside.fi-sidebar .fi-sidebar-item * {
+                color: #ffffff !important;
+                fill: #ffffff !important;
+            }
+            /* HOVER (paksa semua layer dalam item berubah) */
+            aside.fi-sidebar .fi-sidebar-item:hover,
+            aside.fi-sidebar .fi-sidebar-item:hover * {
+                background-color: #2D3A75 !important;
+            }
+
+            /* ACTIVE */
+            aside.fi-sidebar .fi-sidebar-item.fi-active,
+            aside.fi-sidebar .fi-sidebar-item.fi-active * {
+                background-color: #2D3A75 !important;
+            }
+
+            /* --- Tambahkan ini di dalam tag <style> --- */
+            /* === untuk label grup sidebar menjadi putih warnany (masterdata, data proses) === */
+            .fi-sidebar-group-label {
+                color: #d6dae1 !important; /* Warna abu-abu sangat terang */
+                font-weight: 700 !important;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                font-size: 0.75rem !important;
+                margin-bottom: 0.5rem;
+            }
+            /*---------------------------------------*/
+
+            /* === KONTEN UTAMA LAYAR YANG BESAR === */
+            .fi-main,
+            .fi-content,
+            .fi-body {
+                background-color: #fefefe !important;
+                min-height: 100vh;
+            }
+            .fi-main > div {
+                padding: 1rem;
+            }
+
+            /* Mengubah warna teks header tabel menjadi putih */
+                    .fi-ta-header-cell-label {
+                        color: white !important;
+                    }
+
+            /* Opsional: Jika ingin membuat teks lebih tegas/bold */
+                    .fi-ta-header-cell-label {
+                        font-weight: 600;
+                        letter-spacing: 0.025em;
+                    }
+        </style>
+
+      
+    ')
+)
+
+
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
-                Pages\Dashboard::class,
+                // Ganti Pages\Dashboard::class bawaan dengan path file buatan kita
+                \App\Filament\Pages\Dashboard::class,
+                //Pages\Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
-                Widgets\AccountWidget::class,
-                Widgets\FilamentInfoWidget::class,
+                // Widget bawaan (opsional, bisa dihapus jika ingin persis seperti Figma)
+                //Widgets\AccountWidget::class,  9BAGIAN WELCOME DIDASHBOARD)
+                
+                // Widget buatanmu (Panggil satu kali saja dengan path lengkap)
+                \App\Filament\Widgets\StatsOverview::class, // Ini yang full width
+                \App\Filament\Widgets\StatusChart::class,    // Ini yang span 6
+                \App\Filament\Widgets\StatusLaporan::class,  // Ini yang span 6
             ])
+
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

@@ -17,3 +17,6 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+# Abaikan semua file unggahan laporan agar tidak masuk ke GitHub/GitLab
+/storage/app/public/*
+!/storage/app/public/.gitignore

@@ -1,0 +1,13 @@
+/* Header tabel Filament */
+.fi-ta-header-cell {
+    color: white !important;
+}
+
+/* Icon sorting */
+.fi-ta-header-cell svg {
+    color: white !important;
+}
+
+.fi-ta-header-cell-label {
+    color: white !important;
+}
