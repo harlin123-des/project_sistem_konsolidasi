@@ -25,3 +25,11 @@ Route::get('/', function () {
 Route::get('/tentang-sistem', function () {
     return view('tentangsistem'); 
 });
+Route::get('/coa-template-download', function () {
+    $headers = ['kode_akun', 'nama_akun'];
+    $handle = fopen('php://output', 'w');
+    header('Content-Type: text/csv');
+    header('Content-Disposition: attachment; filename="template_rekening.csv"');
+    fputcsv($handle, $headers);
+    fclose($handle);
+})->name('coa.template.download');
