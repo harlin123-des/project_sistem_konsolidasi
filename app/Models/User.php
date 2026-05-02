@@ -8,6 +8,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
+//tambahan
+use Filament\Panel;
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
@@ -21,7 +23,17 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
+
+    /**
+     * Wajib ditambahkan agar bisa login ke Filament
+     */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        // Untuk sekarang, izinkan semua user yang punya akun untuk masuk
+        return true; 
+    }
 
     /**
      * The attributes that should be hidden for serialization.

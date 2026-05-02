@@ -169,6 +169,8 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\Filament\AkuntansiPanelProvider::class,
         App\Providers\RouteServiceProvider::class,
+        App\Providers\FilamentServiceProvider::class,
+        App\Providers\PanelServiceProvider::class,
     ])->toArray(),
 
     /*
